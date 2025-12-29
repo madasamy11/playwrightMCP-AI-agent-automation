@@ -1,10 +1,9 @@
-const { test as base } = require('@playwright/test');
-const { HomePage } = require('../pages/home.page');
-const { SearchPage } = require('../pages/search.page');
-const { ProductPage } = require('../pages/product.page');
+import { test as base } from '@playwright/test';
+import { HomePage } from '../pages/home.page.js';
+import { SearchPage } from '../pages/search.page.js';
+import { ProductPage } from '../pages/product.page.js';
 
-// Extend base test with page object fixtures
-const test = base.extend({
+export const test = base.extend({
   homePage: async ({ page }, use) => {
     const homePage = new HomePage(page);
     await use(homePage);
@@ -21,5 +20,4 @@ const test = base.extend({
   },
 });
 
-module.exports = { test };
-module.exports.expect = base.expect;
+export { expect } from '@playwright/test';

@@ -1,4 +1,4 @@
-class BasePage {
+export class BasePage {
   constructor(page) {
     this.page = page;
   }
@@ -30,10 +30,4 @@ class BasePage {
   async isVisible(selector) {
     return await this.page.isVisible(selector);
   }
-
-  async screenshot(name) {
-    await this.page.screenshot({ path: `screenshots/${name}.png`, fullPage: true });
-  }
 }
-
-module.exports = { BasePage };

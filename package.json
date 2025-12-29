@@ -1,24 +1,28 @@
 {
-  "name": "playwright-mcp-ai-agent-automation",
+  "name": "playwrightmcp-ai-agent-automation",
   "version": "1.0.0",
-  "description": "Playwright framework for testing Amazon.in with AI agent integration",
+  "description": "Playwright test automation framework with MCP AI agent integration",
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
-    "test:chrome": "playwright test --project=chromium",
-    "test:firefox": "playwright test --project=firefox",
-    "test:safari": "playwright test --project=webkit",
-    "test:all": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:ui": "playwright test --ui",
     "report": "playwright show-report",
-    "trace": "playwright show-trace"
+    "codegen": "playwright codegen"
   },
-  "keywords": ["playwright", "automation", "testing", "amazon", "ai-agent"],
+  "keywords": [
+    "playwright",
+    "automation",
+    "testing",
+    "e2e",
+    "ai-agent",
+    "mcp"
+  ],
   "author": "madasamy11",
-  "license": "MIT",
+  "license": "ISC",
   "devDependencies": {
-    "@playwright/test": "^1.40.0",
-    "dotenv": "^16.3.1"
+    "@playwright/test": "^1.40.0"
   }
 }

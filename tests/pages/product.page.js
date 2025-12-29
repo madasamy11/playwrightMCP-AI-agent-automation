@@ -1,67 +1,32 @@
-const { BasePage } = require('./base.page');
+import { BasePage } from './base.page.js';
 
-class ProductPage extends BasePage {
+export class ProductPage extends BasePage {
   constructor(page) {
     super(page);
-    
-    // Locators
-    this.productTitle = '#productTitle';
-    this.productPrice = '.a-price-whole';
-    this.addToCartButton = '#add-to-cart-button';
-    this.buyNowButton = '#buy-now-button';
-    this.productDescription = '#feature-bullets';
-    this.productImages = '#imgTagWrapperId img';
-    this.customerReviews = '#acrPopover';
-    this.availabilityMessage = '#availability';
+    this.productTitle = '.product-title';
+    this.productPrice = '.product-price';
+    this.addToCartButton = '#add-to-cart';
+    this.productImage = '.product-image';
+    this.productDescription = '.product-description';
   }
 
   async getProductTitle() {
-    await this.waitForSelector(this.productTitle);
     return await this.getText(this.productTitle);
   }
 
   async getProductPrice() {
-    try {
-      await this.waitForSelector(this.productPrice, { timeout: 5000 });
-      return await this.getText(this.productPrice);
-    } catch {
-      return null;
-    }
+    return await this.getText(this.productPrice);
   }
 
-  async isAddToCartVisible() {
-    return await this.isVisible(this.addToCartButton);
-  }
-
-  async isBuyNowVisible() {
-    return await this.isVisible(this.buyNowButton);
-  }
-
-  async clickAddToCart() {
+  async addToCart() {
     await this.click(this.addToCartButton);
   }
 
-  async getProductDescription() {
-    try {
-      await this.waitForSelector(this.productDescription, { timeout: 5000 });
-      return await this.getText(this.productDescription);
-    } catch {
-      return null;
-    }
-  }
-
   async isProductImageVisible() {
-    return await this.isVisible(this.productImages);
+    return await this.isVisible(this.productImage);
   }
 
-  async getAvailability() {
-    try {
-      await this.waitForSelector(this.availabilityMessage, { timeout: 5000 });
-      return await this.getText(this.availabilityMessage);
-    } catch {
-      return 'Availability not found';
-    }
+  async getProductDescription() {
+    return await this.getText(this.productDescription);
   }
 }
-
-module.exports = { ProductPage };

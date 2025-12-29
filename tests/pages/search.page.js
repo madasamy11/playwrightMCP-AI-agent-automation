@@ -1,56 +1,34 @@
-const { BasePage } = require('./base.page');
+import { BasePage } from './base.page.js';
 
-class SearchPage extends BasePage {
+export class SearchPage extends BasePage {
   constructor(page) {
     super(page);
-    
-    // Locators
-    this.searchResults = '[data-component-type="s-search-result"]';
-    this.firstProduct = '[data-component-type="s-search-result"]:first-child';
-    this.productTitle = 'h2 a span';
-    this.productPrice = '.a-price-whole';
-    this.productImage = '.s-image';
-    this.filterSection = '#s-refinements';
-    this.sortDropdown = '#s-result-sort-select';
-    this.noResultsMessage = '.s-no-results-search-feedback';
+    this.searchResults = '.search-results';
+    this.resultItem = '.result-item';
+    this.noResults = '.no-results';
   }
 
-  async getSearchResultsCount() {
-    await this.waitForSelector(this.searchResults);
-    const results = await this.page.$$(this.searchResults);
+  async getResultsCount() {
+    const results = await this.page.$$(this.resultItem);
     return results.length;
   }
 
-  async clickFirstProduct() {
-    await this.waitForSelector(this.firstProduct);
-    await this.click(`${this.firstProduct} ${this.productTitle}`);
+  async getResultTitle(index) {
+    const results = await this.page.$$(this.resultItem);
+    if (results[index]) {
+      return await results[index].textContent();
+    }
+    return null;
   }
 
-  async getFirstProductTitle() {
-    await this.waitForSelector(this.firstProduct);
-    return await this.getText(`${this.firstProduct} ${this.productTitle}`);
-  }
-
-  async getFirstProductPrice() {
-    try {
-      await this.waitForSelector(`${this.firstProduct} ${this.productPrice}`, { timeout: 5000 });
-      return await this.getText(`${this.firstProduct} ${this.productPrice}`);
-    } catch {
-      return null; // Product might not have price displayed
+  async clickResult(index) {
+    const results = await this.page.$$(this.resultItem);
+    if (results[index]) {
+      await results[index].click();
     }
   }
 
-  async isFilterSectionVisible() {
-    return await this.isVisible(this.filterSection);
-  }
-
-  async sortBy(option) {
-    await this.page.selectOption(this.sortDropdown, option);
-  }
-
   async hasNoResults() {
-    return await this.isVisible(this.noResultsMessage);
+    return await this.isVisible(this.noResults);
   }
 }
-
-module.exports = { SearchPage };
