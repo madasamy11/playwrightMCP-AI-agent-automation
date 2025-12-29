@@ -1,0 +1,32 @@
+{
+  "validSearches": [
+    {
+      "searchTerm": "laptop",
+      "expectedInTitle": "laptop",
+      "category": "Electronics"
+    },
+    {
+      "searchTerm": "iPhone 15",
+      "expectedInTitle": "iPhone",
+      "category": "Electronics"
+    },
+    {
+      "searchTerm": "running shoes",
+      "expectedInTitle": "shoes",
+      "category": "Fashion"
+    }
+  ],
+  "invalidSearches": [
+    {
+      "searchTerm": "xyzabc123notfound",
+      "expectedBehavior": "no-results-or-suggestions"
+    }
+  ],
+  "filters": {
+    "sortOptions": [
+      "price-asc-rank",
+      "price-desc-rank",
+      "review-rank"
+    ]
+  }
+}

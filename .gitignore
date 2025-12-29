@@ -1,0 +1,9 @@
+node_modules/
+/test-results/
+/playwright-report/
+/playwright/.cache/
+.env
+*.log
+.DS_Store
+package-lock.json
+trace.zip
